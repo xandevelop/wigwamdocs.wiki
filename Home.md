@@ -1,5 +1,5 @@
 Welcome to the wigwamdocs wiki!
 `
-&#35; hello
+<span>#</span> hello
 `
 1. 
