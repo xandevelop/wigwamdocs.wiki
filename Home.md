@@ -1,5 +1,4 @@
 Welcome to the wigwamdocs wiki!
-` c
-#  hello
-` c
+`#  hello
+`
 1. 
