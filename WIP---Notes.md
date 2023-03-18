@@ -20,3 +20,50 @@ Scanner = {Line}
 Line = Block { '|' Block }
 
 ```
+
+# Language Examples
+
+Note: The difference between param and arg is that a param is Formal Parameter, i.e. Forms part of the signature, defines the way something is called.  Argument is a supplied value that fulfils that signature and is supplied by the caller.
+
+## Hello World
+```
+Test | Hello World
+  echo | message=Hello World
+End Test
+```
+
+Rules:
+```
+Test
+=
+  "Test" "|" TestNameArg
+  TestBody
+  ["End Test"] // Test may also be ended by start of another thing like a function, page, other declaration.
+
+TestNameArg = ["name" ("="|":")] string
+
+TestBody = TestStatement {TestStatement}
+
+TestStatement = FunctionCall    // maybe others - come back to this
+
+```
+
+## Namespaces
+A namespace is a complicated idea to explain, so we're going to use "namespace" and also "page" as a synonym for it because that'll be how it's likely to be used (though not always) - we want both words so that we can have things like MyPageWhenLoggedIn and MyPageWhenNotLoggedIn and not be forced to use the page syntax.
+
+E.g.
+```
+Page | Home Page
+
+  Function | Say Hello to user | Username
+    echo | Hello, ${Username}
+  End Function
+
+End Page
+
+Test | I can say hello
+  Home Page | Say Hello | Username=Bob
+End Test
+
+```
+Pages can't contain tests, but namespaces can, so maybe they are different really?
