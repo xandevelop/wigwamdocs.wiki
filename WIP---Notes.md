@@ -66,4 +66,6 @@ Test | I can say hello
 End Test
 
 ```
-Pages can't contain tests, but namespaces can, so maybe they are different really?
+Can pages contain tests?
+Why would a namespace contain a test?  For grouping them in a related area...
+Why would a page contain a test? Because we want to keep our tests near our page declaration and avoid name conflicts
