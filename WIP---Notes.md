@@ -128,6 +128,26 @@ end test
 
 ## Controls
 
+```
+control | Button | xpath=pathhere
+
+control | Table | id=table
+
+control | Row | xpath=${Table}/tr[${rownum}]
+  param | name=rownum | default=0
+end control
+
+test | examples
+  click | ${Button}     # click on xpath=pathhere
+
+  click | ${Table}      # click on id=table
+
+  click | ${Row}        # click on xpath=id=table/tr[0]
+
+  click | ${Row(1)}     # click on xpath=id=table/tr[1]
+end test
+
+```
 
 
 
