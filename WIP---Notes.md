@@ -25,7 +25,7 @@ Line = Block { '|' Block }
 
 Note: The difference between param and arg is that a param is Formal Parameter, i.e. Forms part of the signature, defines the way something is called.  Argument is a supplied value that fulfils that signature and is supplied by the caller.
 
-## Hello World
+## Test Cases
 ```
 Test | Hello World
   echo | message=Hello World
@@ -45,6 +45,32 @@ TestNameArg = ["name" ("="|":")] string
 TestBody = TestStatement {TestStatement}
 
 TestStatement = FunctionCall    // maybe others - come back to this
+
+```
+
+## Function Declarations
+```
+Function | Say hello to user | ${Username}=Joe
+  echo | Hello, ${Username}
+End Function
+
+test | x
+  Say hello to user                 # Expect Hello, Joe
+  Say hello to user | bob           # Exp Hello, bob
+  Say hello to user | username=ben  # Exp Hello, ben
+
+Function | Say hello
+  Say hello to user | Username=world
+End Function
+
+Function | Get value | Username
+  store | ${Username} | 1
+End Function
+
+Function | Show value
+  Get value | ${Username}
+  echo | ${Username} # expect 1
+End Function
 
 ```
 
@@ -69,3 +95,18 @@ End Test
 Can pages contain tests?
 Why would a namespace contain a test?  For grouping them in a related area...
 Why would a page contain a test? Because we want to keep our tests near our page declaration and avoid name conflicts
+
+## Variables
+```
+  store | x | 1
+  echo | ${x}
+```
+
+## Urls
+
+
+## Controls
+
+
+
+
