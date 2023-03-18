@@ -149,5 +149,15 @@ end test
 
 ```
 
+# Levels of things
+Above is mostly Definitions...
+Definition may be a single line, or a few lines e.g. Url can have params or not.
+
+Pass 1: Scan
+Pass 2: Work out starts and ends of definitions. Add to a symbol table so pass 3 can detect undefined references
+Pass 3: Compile the inner content of each definition, switching strategy based on which type we're looking at
+
+Pass 3 write an algorithm for each example above...
+
 
 
