@@ -103,7 +103,28 @@ Why would a page contain a test? Because we want to keep our tests near our page
 ```
 
 ## Urls
+```
+Url | Base | www.example.com
+Url | Home Page | ${Base}/home.htm
 
+page | Contact Us
+  Url | Url | ${Base}/contact.htm
+end page
+
+Url | Article | ${Base}/Article?Id=${id}
+  Parameter | name=id | default=0
+End Url
+
+test | examples
+  echo | ${Base}            # www.example.com
+  echo | ${Home Page}       # www.example.com/home.htm
+  echo | ${Contact Us Url}  # www.example.com/contact.htm
+  echo | ${Article}         # www.example.com/Article?Id=0
+  echo | ${Article(5)}      # www.example.com/Article?Id=5
+  echo | ${Article(id=10)}      # www.example.com/Article?Id=10
+end test
+
+```
 
 ## Controls
 
