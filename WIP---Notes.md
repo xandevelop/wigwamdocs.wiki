@@ -155,6 +155,7 @@ Definition may be a single line, or a few lines e.g. Url can have params or not.
 
 Pass 1: Scan
 Pass 2: Work out starts and ends of definitions. Add to a symbol table so pass 3 can detect undefined references
+Pass 2.5: for each definition, work out what its formal parameters are so pass 3 can check arguments match
 Pass 3: Compile the inner content of each definition, switching strategy based on which type we're looking at
 
 Pass 3 write an algorithm for each example above...
